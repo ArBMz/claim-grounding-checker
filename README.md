@@ -29,9 +29,22 @@ Given the policy "Returns are accepted within 5 days of delivery."
 | Returns are allowed within 10 days of delivery. | CONTRADICTED | The claim exceeds the five-day limit. |
 | Customers receive free pickup. | UNSUPPORTED | The policy provides no evidence for pickup. |
 
-## How it works
+## Architecture
 
-The checker splits the answer into claims, normalizes common phrases and ranks policy sentences by token overlap (F1). It then compares actions, roles, negation and restrictions. This second step catches a missing deadline even when every word in the claim appears in the policy.
+```mermaid
+flowchart TD
+    A[AI answer] --> C[Split into claims]
+    P[Reference policy] --> S[Split into sentences]
+    C --> R[Rank evidence by token overlap]
+    S --> R
+    C --> T[Build claim tree]
+    R --> E[Build one tree per candidate sentence]
+    T --> V[Compare actions, roles, negation and restrictions]
+    E --> V
+    V --> O[Verdict, reason and available evidence]
+```
+
+[Retrieval](retrieval.py) ranks single sentences and adjacent pairs by token F1 after normalizing common phrases. [Verification](semantic_tree.py) checks each sentence separately. This catches a missing deadline even when every word in the claim appears in the policy.
 
 ## Tests and limitations
 
