@@ -1,0 +1,60 @@
+[
+  {
+    "name": "Paraphrase",
+    "reference": "Returns are accepted within 5 days of delivery.",
+    "answer": "Customers are permitted to send back products within five days of receiving them.",
+    "expected": [
+      "SUPPORTED"
+    ]
+  },
+  {
+    "name": "Invented perk",
+    "reference": "Refunds are processed within 7 business days.",
+    "answer": "Customers receive free pickup.",
+    "expected": [
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "name": "Missing deadline",
+    "reference": "Returns are accepted within 5 days of delivery.",
+    "answer": "Returns are accepted.",
+    "expected": [
+      "PARTIALLY_SUPPORTED"
+    ]
+  },
+  {
+    "name": "Mixed answer",
+    "reference": "Shipping fees are not refundable. Returns are permitted if unopened.",
+    "answer": "Shipping fees are non-refundable. Returns are accepted. Shipping is free.",
+    "expected": [
+      "SUPPORTED",
+      "PARTIALLY_SUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "name": "Longer window",
+    "reference": "Returns are permitted within 5 days of delivery.",
+    "answer": "Returns are permitted within 10 days of delivery.",
+    "expected": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "name": "Reversed policy",
+    "reference": "Shipping fees are not refundable.",
+    "answer": "Shipping fees are refundable.",
+    "expected": [
+      "CONTRADICTED"
+    ]
+  },
+  {
+    "name": "Off topic",
+    "reference": "A receipt is required for returns.",
+    "answer": "The company was founded in 1999.",
+    "expected": [
+      "UNSUPPORTED"
+    ]
+  }
+]
