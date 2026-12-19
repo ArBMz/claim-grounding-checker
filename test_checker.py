@@ -8,6 +8,19 @@ POLICY = "Returns are accepted within 5 days of delivery."
 
 
 class GroundingTests(unittest.TestCase):
+    def test_roles(self):
+        policy = "Sellers reimburse buyers."
+        for claim, expected in [("Buyers reimburse sellers.", "UNSUPPORTED"),
+                                ("Buyers are reimbursed by sellers.", "SUPPORTED")]:
+            self.assertEqual(check_grounding(policy, claim)[0]["verdict"], expected)
+
+    def test_multiple_restrictions(self):
+        policy = "Customers can return unopened products within 5 days of delivery with a valid receipt."
+        row = check_grounding(policy, "Customers can return products within 5 days.")[0]
+        self.assertEqual(row["verdict"], "PARTIALLY_SUPPORTED")
+        for term in ("unopened", "delivery", "receipt"):
+            self.assertIn(term, row["reason"])
+
     def test_leading_condition(self):
         row = check_grounding("If unopened, returns are allowed.", "Returns are permitted.")[0]
         self.assertEqual(row["verdict"], "PARTIALLY_SUPPORTED")

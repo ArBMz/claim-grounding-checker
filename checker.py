@@ -2,16 +2,16 @@
 import re
 from concepts import sentences
 from retrieval import retrieve
-from verification import compare, extract
+from semantic_tree import parse, verify
 
 
 def check_claim(claim, policy):
-    attributes = extract(claim)
+    attributes = parse(claim)
     fallback = None
     for score, window in retrieve(claim, policy):
         # Adjacent sentences give context, but never pool unrelated facts.
         for sentence in window:
-            result = compare(attributes, extract(sentence))
+            result = verify(attributes, parse(sentence))
             if result is None:
                 continue
             verdict, reason = result

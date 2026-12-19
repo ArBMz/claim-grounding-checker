@@ -1,0 +1,25 @@
+expected	reference	answer
+SUPPORTED	Returns are accepted within 7 days.	Within seven days, returns are permitted.
+SUPPORTED	Shipping fees are non-refundable.	Shipping fees are not refundable.
+SUPPORTED	Customers can return unopened products.	Customers may return unopened products.
+SUPPORTED	Only premium members can request refunds.	Only premium members can request refunds.
+SUPPORTED	Merchants reimburse customers.	Customers are reimbursed by merchants.
+SUPPORTED	Returns are accepted if unopened.	If unopened, returns are allowed.
+PARTIALLY_SUPPORTED	Customers can return unopened products.	Customers can return products.
+PARTIALLY_SUPPORTED	Only premium members can request refunds.	Members can request refunds.
+PARTIALLY_SUPPORTED	Customers can return products with a valid receipt.	Customers can return products.
+PARTIALLY_SUPPORTED	Returns are accepted within 7 days of purchase.	Returns are accepted within 7 days.
+PARTIALLY_SUPPORTED	Returns are allowed. The deadline is five days.	Returns are allowed.
+PARTIALLY_SUPPORTED	Returns are allowed except electronics.	Returns are allowed.
+UNSUPPORTED	Merchants reimburse customers.	Customers reimburse merchants.
+UNSUPPORTED	Customers pay sellers.	Sellers pay customers.
+UNSUPPORTED	Returns are accepted.	Returns are accepted with free pickup.
+UNSUPPORTED	Refunds take 5 business days.	Refunds take 5 days.
+UNSUPPORTED	Shipping is free.	Returns are free.
+UNSUPPORTED	Returns are accepted within 7 days of delivery.	Returns are accepted within 7 days of purchase.
+CONTRADICTED	Customers can return products.	Customers cannot return products.
+CONTRADICTED	Returns are allowed within 7 days.	Returns are allowed within 9 days.
+CONTRADICTED	Returns are accepted.	Returns are forbidden.
+CONTRADICTED	Shipping is refundable.	Shipping is not refundable.
+CONTRADICTED	Returns are allowed except electronics.	Electronics can be returned.
+CONTRADICTED	Only unopened products can be returned.	Opened products can be returned.
